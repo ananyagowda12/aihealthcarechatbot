@@ -1,0 +1,225 @@
+{
+  "intents": [
+    {
+      "tag": "cancer_overview",
+      "patterns": [
+        "What is cancer?",
+        "Explain cancer simply",
+        "Basic information about cancer",
+        "How does cancer work?",
+        "How does cancer start in the body?",
+        "Why do people get cancer?",
+        "Tell me about cancer",
+        "I want to understand cancer",
+        "What does cancer mean?",
+        "Cancer explanation for beginners",
+        "How cancer forms?",
+        "How cancer grows inside the body?",
+        "Why is cancer dangerous?",
+        "What happens inside the body during cancer?",
+        "What does a tumor do?",
+        "Is cancer always deadly?",
+        "How does cancer spread?",
+        "What makes cancer harmful?",
+        "Cell growth in cancer",
+        "Cancer overview",
+        "Cancer mechanism explained",
+        "Why cancer affects organs",
+        "Is cancer caused by cells?",
+        "How cancer destroys tissues?",
+        "Cancer development explained",
+        "What triggers cancer?",
+        "How does uncontrolled cell growth happen?",
+        "Why cancer is difficult to cure?",
+        "How tumors damage the body?"
+      ],
+      "responses": [
+        "Cancer is basically when your body's cells go rogue like they're quitting the company but refusing to leave the office. Instead of dividing normally, they multiply uncontrollably and start forming lumps or spreading through tissues. This chaotic cell growth can invade organs, destroy healthy cells, block important functions, and drain the body's energy. Some cancers form solid tumors while others float around in the blood, making them harder to treat. Cancer becomes dangerous when these rebel cells migrate to new parts of the body, a process called metastasis. This makes treatment tougher because they spread like uninvited interns. Cancer can be caused by genetics, lifestyle factors, infections, environmental exposures, or just random biological mishaps. While scary, early detection and modern treatments help many people recover and live healthy lives. The more we understand cancer, the better we can fight it."
+      ]
+    },
+    {
+      "tag": "cancer_formation_process",
+      "patterns": [
+        "How cancer forms?",
+        "How cancer develops in the body?",
+        "What causes cancer to form?",
+        "How does cancer begin?",
+        "How do normal cells turn cancerous?",
+        "Why do cells become cancer cells?",
+        "Explain the development of cancer",
+        "How tumors develop?",
+        "What is mutation in cancer?",
+        "How does cell mutation cause cancer?",
+        "Stages of cancer development",
+        "How cancer initiates?",
+        "How abnormalities in cells cause cancer?",
+        "How DNA damage causes cancer?",
+        "Cancer formation explained",
+        "How does cancer start from a single cell?",
+        "Why does cancer spread?",
+        "How do mutated cells grow?",
+        "What triggers tumors?",
+        "Reasons for uncontrolled cell growth",
+        "How metastasis happens?",
+        "How cancer reaches other organs?",
+        "How cancer destroys tissues?"
+      ],
+      "responses": [
+        "Cancer forms when tiny changes occur inside your DNA, flipping the body's cell-growth switch from 'productive team member' to 'chaotic freelancer'. Normally, cells grow, divide, repair themselves, and die on schedule. But when DNA gets damaged—due to smoking, radiation, chemicals, genetic issues, infections, or pure bad luck—cells refuse to die and start multiplying nonstop. These rebel cells form lumps called tumors, which push against organs and block their work. Some cancers don't make tumors but spread through blood or lymph, causing even more chaos. As cancer cells divide faster than healthy cells, they steal nutrients and oxygen, draining the body. Eventually, they gain the power to break away and travel to other organs, creating new tumors in a process called metastasis. This is why cancer becomes harder to cure when detected late and why early screening is life-saving."
+      ]
+    },
+    {
+      "tag": "cancer_statistics_india",
+      "patterns": [
+        "What are the deadliest cancers in India?",
+        "Most common cancers in India",
+        "Which cancers kill the most people in India?",
+        "Top cancers in India",
+        "Which cancer is most dangerous in India?",
+        "High risk cancers in India",
+        "Cancer statistics India",
+        "Most reported cancers in India",
+        "Leading cancer causes India",
+        "Cancer death rate India",
+        "Cancers affecting Indians the most",
+        "Worst cancers in India",
+        "Most fatal cancers India",
+        "Common cancer cases India",
+        "Which cancers are rising in India?",
+        "Types of cancers seen in India",
+        "India cancer burden",
+        "Cancers that spread fastest in India",
+        "Most harmful cancers India",
+        "Common cancer categories India",
+        "Top 10 cancers in India"
+      ],
+      "responses": [
+        "India faces a heavy cancer burden, with certain types affecting large populations due to lifestyle, genetics, infections, and environmental factors. The deadliest cancers in India include:",
+        "• **Oral cavity cancer** - hugely linked to tobacco, gutkha, and smoking habits",
+        "• **Lung cancer** - affects both smokers and non-smokers due to pollution and second-hand smoke", 
+        "• **Breast cancer** - most common among women, especially in urban areas, and late detection makes it more dangerous",
+        "• **Cervical cancer** - widespread due to limited screening and HPV infection",
+        "• **Stomach, colorectal, liver, and gallbladder cancers** - rising as food habits and pollution worsen",
+        "• **Blood cancers** - affect both kids and adults",
+        "• **Brain and ovarian cancers** - also significant contributors",
+        "These cancers often become deadly because they're detected late or lack awareness for early screening. Improving lifestyle habits, vaccination, early tests, and regular checkups can reduce mortality."
+      ]
+    },
+    {
+      "tag": "cancer_types_comprehensive",
+      "patterns": [
+        "Types of cancer",
+        "List all cancers", 
+        "How many cancers exist?",
+        "Different types of cancers",
+        "Cancer categories",
+        "Common cancer types",
+        "What cancers are there?",
+        "Big list of cancers",
+        "Cancers in India",
+        "Which cancers are common?",
+        "Name the cancers",
+        "Cancer type overview",
+        "Cancers affecting humans",
+        "How many major cancer types?"
+      ],
+      "responses": [
+        "Cancer comes in many varieties because any cell in your body can decide to rebel. The major types include:",
+        "**🔴 Most Common in India:**",
+        "• Oral cavity cancer • Lung cancer • Breast cancer • Cervical cancer",
+        "**🟡 Digestive System Cancers:**", 
+        "• Stomach cancer • Colorectal cancer • Liver cancer • Gallbladder cancer • Pancreatic cancer • Esophageal cancer",
+        "**🟢 Reproductive System Cancers:**",
+        "• Ovarian cancer • Prostate cancer",
+        "**🔵 Blood & Lymphatic System:**",
+        "• Leukemia • Lymphoma • Myeloma",
+        "**🟣 Other Major Types:**",
+        "• Thyroid cancer • Brain cancer • Kidney cancer • Skin cancer • Throat cancer",
+        "Each type behaves differently—some grow slowly, some spread aggressively, and some hide quietly until late stages. Their risks depend on genetics, lifestyle, environmental exposure, infections, and random cellular errors. Understanding these cancer types helps in early detection and choosing the right treatments."
+      ]
+    },
+    {
+      "tag": "cancer_diagnosis_guidance",
+      "patterns": [
+        "How to detect cancer early?",
+        "Cancer screening methods",
+        "Early warning signs of cancer",
+        "When to get checked for cancer?",
+        "Cancer detection tests",
+        "How do doctors find cancer?",
+        "Cancer diagnosis process",
+        "What tests detect cancer?",
+        "Early cancer symptoms",
+        "Cancer warning signs",
+        "How to know if I have cancer?",
+        "Cancer checkup needed?",
+        "When to see doctor for cancer suspicion?"
+      ],
+      "responses": [
+        "Early cancer detection is your best defense! Here's what to watch for:",
+        "**🚨 General Warning Signs:**",
+        "• Unexplained weight loss • Persistent fatigue • Changes in bowel/bladder habits • Unusual bleeding or discharge • Persistent cough or hoarseness • Difficulty swallowing • Skin changes • Lumps or thickening",
+        "**🩺 Screening Methods:**",
+        "• **Imaging**: CT scans, MRI, X-rays, Ultrasound • **Blood tests**: Tumor markers • **Biopsy**: Tissue sample analysis • **Endoscopy**: Internal examination • **Pap smears**: Cervical cancer • **Mammograms**: Breast cancer • **Colonoscopy**: Colorectal cancer",
+        "**📅 When to Get Checked:**",
+        "• If symptoms persist more than 2 weeks • Family history of cancer • Age-appropriate screening (varies by cancer type) • Known risk factors (smoking, obesity, etc.)",
+        "Early detection dramatically improves treatment success rates. Don't ignore persistent symptoms—consult a doctor for proper evaluation."
+      ]
+    },
+    {
+      "tag": "cancer_prevention_strategies",
+      "patterns": [
+        "How to prevent cancer?",
+        "Cancer prevention tips",
+        "Reduce cancer risk",
+        "Avoid getting cancer",
+        "Cancer prevention methods", 
+        "Lower cancer chances",
+        "Prevent cancer naturally",
+        "Cancer risk reduction",
+        "Healthy habits against cancer",
+        "Lifestyle to avoid cancer"
+      ],
+      "responses": [
+        "While not all cancers are preventable, you can significantly reduce your risk with these strategies:",
+        "**🎯 Proven Prevention Methods:**",
+        "• **No Tobacco**: Avoid all forms - smoking, chewing, secondhand smoke",
+        "• **Healthy Diet**: Fruits, vegetables, whole grains; limit processed meats",
+        "• **Regular Exercise**: 30 minutes daily, 5 days a week",
+        "• **Healthy Weight**: Maintain BMI 18.5-24.9",
+        "• **Limit Alcohol**: Maximum 1 drink/day for women, 2 for men",
+        "• **Sun Protection**: Use sunscreen, avoid peak sun hours",
+        "• **Vaccinations**: HPV vaccine (cervical cancer), Hepatitis B (liver cancer)",
+        "• **Safe Sex**: Reduce HPV and HIV risk",
+        "• **Regular Screenings**: As recommended for your age/risk",
+        "• **Environmental Awareness**: Limit chemical exposure",
+        "Remember: Early detection through regular checkups is crucial. Even with perfect prevention, screenings save lives!"
+      ]
+    },
+    {
+      "tag": "cancer_treatment_options",
+      "patterns": [
+        "Cancer treatments available",
+        "How is cancer treated?",
+        "Cancer treatment options",
+        "Therapies for cancer",
+        "Cancer cure methods",
+        "Medical treatments for cancer",
+        "Cancer fighting treatments",
+        "What treatments work for cancer?",
+        "Modern cancer treatments",
+        "Cancer therapy types"
+      ],
+      "responses": [
+        "Cancer treatment has evolved dramatically! Here are the main approaches:",
+        "**🏥 Standard Treatments:**",
+        "• **Surgery**: Physical removal of tumors • **Radiation Therapy**: High-energy rays to kill cancer cells • **Chemotherapy**: Drugs that kill rapidly dividing cells • **Immunotherapy**: Boosts your immune system to fight cancer",
+        "**🎯 Targeted & Advanced Therapies:**",
+        "• **Targeted Therapy**: Attacks specific cancer cell proteins • **Hormone Therapy**: Blocks hormones that fuel certain cancers • **Stem Cell Transplant**: Replaces diseased bone marrow • **Precision Medicine**: Treatment based on genetic makeup",
+        "**💡 Treatment Planning:**",
+        "Doctors create personalized plans based on: Cancer type • Stage • Location • Your overall health • Genetic markers",
+        "Many patients receive combination therapies. Treatment goals can be curative (eliminate cancer) or palliative (manage symptoms and improve quality of life). Always discuss options with your oncology team!"
+      ]
+    }
+  ]
+}

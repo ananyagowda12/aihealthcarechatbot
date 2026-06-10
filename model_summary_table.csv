@@ -1,0 +1,10 @@
+Layer Name,Layer Type,Output Shape,Parameters
+dense,Dense,Not Available,567296
+batch_normalization,BatchNormalization,Not Available,2048
+dropout,Dropout,Not Available,0
+dense_1,Dense,Not Available,131328
+batch_normalization_1,BatchNormalization,Not Available,1024
+dropout_1,Dropout,Not Available,0
+dense_2,Dense,Not Available,32896
+dropout_2,Dropout,Not Available,0
+dense_3,Dense,Not Available,38700

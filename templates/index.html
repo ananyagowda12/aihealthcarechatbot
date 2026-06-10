@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthcare Chatbot</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f9fc;
+        }
+
+        /* Navbar Styles */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #2c3e50;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-title {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .logout-btn {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .logout-btn:hover {
+            background-color: #c0392b;
+        }
+
+        /* Header Styles */
+        .header {
+            height: 70vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                        url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 1rem;
+        }
+
+        .header-title {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeIn 1.5s ease-in;
+        }
+
+        .header-content {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin-bottom: 2rem;
+            animation: fadeIn 2s ease-in;
+        }
+
+        .header-info {
+            font-size: 1rem;
+            max-width: 800px;
+            animation: fadeIn 2.5s ease-in;
+        }
+
+        /* Panel Section */
+        .panel-section {
+            padding: 3rem 2rem;
+            background-color: white;
+            margin: -50px auto 0;
+            max-width: 1200px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 10;
+        }
+
+        .panel-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            color: #2c3e50;
+        }
+
+        .panel-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .panel-btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 1.5rem 1rem;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 120px;
+        }
+
+        .panel-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+            background-color: #2980b9;
+        }
+
+        .panel-btn i {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .panel-btn.chatbot {
+            background-color: #27ae60;
+        }
+
+        .panel-btn.chatbot:hover {
+            background-color: #219653;
+        }
+
+        .panel-btn.emergency {
+            background-color: #e74c3c;
+        }
+
+        .panel-btn.emergency:hover {
+            background-color: #c0392b;
+        }
+
+        .panel-btn.health-tracker {
+            background-color: #9b59b6;
+        }
+
+        .panel-btn.health-tracker:hover {
+            background-color: #8e44ad;
+        }
+
+        /* Content Section */
+        .content-section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .content-title {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: #2c3e50;
+            text-align: center;
+        }
+
+        .content-box {
+            background-color: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+            display: none;
+        }
+
+        .content-box.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        /* Health Tracker Styles */
+        .tracker-options {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            justify-content: center;
+        }
+
+        .tracker-btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tracker-btn:hover {
+            background-color: #2980b9;
+        }
+
+        .tracker-btn.active {
+            background-color: #2c3e50;
+        }
+
+        .tracker-content {
+            display: none;
+        }
+
+        .tracker-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        /* Calendar Styles */
+        .calendar-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .calendar-nav {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #3498db;
+        }
+
+        .calendar-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+            margin-bottom: 1.5rem;
+        }
+
+        .calendar-day-header {
+            text-align: center;
+            font-weight: bold;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+        }
+
+        .calendar-day {
+            height: 80px;
+            border: 1px solid #e2e8f0;
+            border-radius: 5px;
+            padding: 5px;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .calendar-day:hover {
+            background-color: #f1f5f9;
+        }
+
+        .calendar-day.empty {
+            background-color: #f8f9fa;
+            cursor: default;
+        }
+
+        .calendar-day-number {
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .calendar-day-events {
+            flex-grow: 1;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2px;
+            margin-top: 5px;
+            justify-content: center;
+        }
+
+        .event-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .event-period {
+            background-color: #e74c3c;
+        }
+
+        .event-diet {
+            background-color: #27ae60;
+        }
+
+        .event-exercise {
+            background-color: #3498db;
+        }
+
+        .event-medication {
+            background-color: #f39c12;
+        }
+
+        .event-mood {
+            background-color: #9b59b6;
+        }
+
+        /* Sticker Panel */
+        .sticker-panel {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .sticker {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 1.2rem;
+        }
+
+        .sticker:hover {
+            transform: scale(1.1);
+        }
+
+        .sticker.selected {
+            border: 2px solid #3498db;
+            box-shadow: 0 0 5px rgba(52, 152, 219, 0.5);
+        }
+
+        /* Notes Styles */
+        .notes-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .note-form {
+            margin-bottom: 2rem;
+        }
+
+        .note-input {
+            width: 100%;
+            height: 150px;
+            padding: 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            resize: vertical;
+            margin-bottom: 1rem;
+        }
+
+        .note-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+        }
+
+        .note-btn {
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .note-btn.save {
+            background-color: #27ae60;
+            color: white;
+        }
+
+        .note-btn.save:hover {
+            background-color: #219653;
+        }
+
+        .note-btn.clear {
+            background-color: #e2e8f0;
+            color: #4a5568;
+        }
+
+        .note-btn.clear:hover {
+            background-color: #cbd5e0;
+        }
+
+        .notes-list {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .note-item {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 1.5rem;
+            border-left: 4px solid #3498db;
+            position: relative;
+        }
+
+        .note-date {
+            font-size: 0.9rem;
+            color: #718096;
+            margin-bottom: 0.5rem;
+        }
+
+        .note-content {
+            white-space: pre-line;
+            margin-bottom: 1rem;
+        }
+
+        .note-stickers {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .note-sticker {
+            font-size: 1.2rem;
+        }
+
+        .note-delete {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            color: #e74c3c;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        .tips-list {
+            list-style-type: none;
+        }
+
+        .tips-list li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .tips-list li:last-child {
+            border-bottom: none;
+        }
+
+        .tips-list li::before {
+            content: "•";
+            color: #3498db;
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-right: 0.5rem;
+        }
+
+        .doctor-card {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid #3498db;
+        }
+
+        .doctor-name {
+            font-size: 1.3rem;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .doctor-specialty {
+            color: #7f8c8d;
+            font-style: italic;
+            margin-bottom: 0.5rem;
+        }
+
+        .doctor-contact {
+            margin-top: 1rem;
+        }
+
+        .medication-item {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .medication-name {
+            font-size: 1.3rem;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .emergency-item {
+            background-color: #ffeaea;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid #e74c3c;
+        }
+
+        .emergency-title {
+            font-size: 1.3rem;
+            color: #c0392b;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Team Section */
+        .team-section {
+            padding: 4rem 2rem;
+            background-color: #f9f9f9;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #2c3e50;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: #3498db;
+            margin: 0.5rem auto;
+        }
+
+        .team-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .team-member {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            width: 280px;
+            transition: transform 0.3s;
+        }
+
+        .team-member:hover {
+            transform: translateY(-10px);
+        }
+
+        .member-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .member-info {
+            padding: 1.5rem;
+        }
+
+        .member-name {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+        }
+
+        .member-role {
+            color: #7f8c8d;
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem;
+            }
+
+            .header-title {
+                font-size: 2rem;
+            }
+
+            .header-content {
+                font-size: 1rem;
+            }
+
+            .panel-section {
+                padding: 2rem 1rem;
+                margin: -30px auto 0;
+            }
+
+            .panel-title {
+                font-size: 1.8rem;
+            }
+
+            .panel-buttons {
+                grid-template-columns: 1fr;
+            }
+
+            .team-member {
+                width: 100%;
+                max-width: 350px;
+            }
+
+            .tracker-options {
+                flex-direction: column;
+            }
+
+            .calendar-day {
+                height: 60px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-title {
+                font-size: 1.8rem;
+            }
+
+            .navbar-title {
+                font-size: 1.2rem;
+            }
+
+            .logout-btn {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-title">Healthcare Chatbot</div>
+        <div>
+            <button class="logout-btn" onclick="document.location.href='/'">Logout</button>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="header">
+        <h1 class="header-title"><b>Your Personal Health Assistant</b></h1>
+        <p class="header-content">Access healthcare information, connect with doctors, and get medical guidance anytime, anywhere.</p>
+        <p class="header-info">24/7 support for your health and wellness needs</p>
+    </header>
+
+    <!-- Panel Section -->
+    <section class="panel-section">
+        <h2 class="panel-title">Healthcare Services</h2>
+        <div class="panel-buttons">
+            <button class="panel-btn chatbot" onclick="document.location.href='/chatbot'">
+                <i class="fas fa-robot"></i>
+                Chat with Bot
+            </button>
+            <button class="panel-btn" onclick="showContent('health-tips')">
+                <i class="fas fa-heartbeat"></i>
+                Health Tips
+            </button>
+            <button class="panel-btn" onclick="showContent('doctors')">
+                <i class="fas fa-user-md"></i>
+                Find Doctors
+            </button>
+            <button class="panel-btn" onclick="showContent('medication')">
+                <i class="fas fa-pills"></i>
+                Medication Info
+            </button>
+            <button class="panel-btn health-tracker" onclick="showContent('track-health')">
+                <i class="fas fa-chart-line"></i>
+                Track Your Health
+            </button>
+            <button class="panel-btn emergency" onclick="showContent('emergency')">
+                <i class="fas fa-ambulance"></i>
+                Emergency Guide
+            </button>
+            <button class="panel-btn" onclick="document.location.href='/'">
+                <i class="fas fa-sign-out-alt"></i>
+                Logout
+            </button>
+        </div>
+    </section>
+
+    <!-- Content Section -->
+    <section class="content-section">
+        <!-- Health Tracking Content -->
+        <div id="track-health" class="content-box">
+            <h2 class="content-title">Track Your Health</h2>
+            <div class="tracker-options">
+                <button class="tracker-btn active" onclick="showTrackerContent('calendar')">Calendar</button>
+                <button class="tracker-btn" onclick="showTrackerContent('notes')">Notes</button>
+            </div>
+
+            <!-- Calendar Content -->
+            <div id="calendar-content" class="tracker-content active">
+                <div class="calendar-container">
+                    <div class="calendar-header">
+                        <button class="calendar-nav" onclick="changeMonth(-1)"><i class="fas fa-chevron-left"></i></button>
+                        <h3 class="calendar-title" id="calendar-month-year">Month Year</h3>
+                        <button class="calendar-nav" onclick="changeMonth(1)"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                    
+                    <div class="sticker-panel">
+                        <div class="sticker selected" data-type="period" style="background-color: #e74c3c;" onclick="selectSticker(this)">🩸</div>
+                        <div class="sticker" data-type="diet" style="background-color: #27ae60;" onclick="selectSticker(this)">🥗</div>
+                        <div class="sticker" data-type="exercise" style="background-color: #3498db;" onclick="selectSticker(this)">💪</div>
+                        <div class="sticker" data-type="medication" style="background-color: #f39c12;" onclick="selectSticker(this)">💊</div>
+                        <div class="sticker" data-type="mood" style="background-color: #9b59b6;" onclick="selectSticker(this)">😊</div>
+                        <div class="sticker" data-type="sleep" style="background-color: #34495e;" onclick="selectSticker(this)">😴</div>
+                        <div class="sticker" data-type="water" style="background-color: #3498db;" onclick="selectSticker(this)">💧</div>
+                        <div class="sticker" data-type="pain" style="background-color: #e67e22;" onclick="selectSticker(this)">😣</div>
+                    </div>
+                    
+                    <div class="calendar-grid" id="calendar-grid">
+                        <!-- Calendar days will be generated by JavaScript -->
+                    </div>
+                    
+                    <div class="sticker-legend">
+                        <h4>Legend:</h4>
+                        <div style="display: flex; gap: 15px; margin-top: 10px; flex-wrap: wrap;">
+                            <div style="display: flex; align-items: center; gap: 5px;">
+                                <div class="event-indicator event-period"></div>
+                                <span>Period</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 5px;">
+                                <div class="event-indicator event-diet"></div>
+                                <span>Diet</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 5px;">
+                                <div class="event-indicator event-exercise"></div>
+                                <span>Exercise</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 5px;">
+                                <div class="event-indicator event-medication"></div>
+                                <span>Medication</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 5px;">
+                                <div class="event-indicator event-mood"></div>
+                                <span>Mood</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notes Content -->
+            <div id="notes-content" class="tracker-content">
+                <div class="notes-container">
+                    <div class="note-form">
+                        <textarea class="note-input" id="note-text" placeholder="Write your health notes here..."></textarea>
+                        <div class="note-actions">
+                            <button class="note-btn clear" onclick="clearNote()">Clear</button>
+                            <button class="note-btn save" onclick="saveNote()">Save Note</button>
+                        </div>
+                    </div>
+                    
+                    <div class="notes-list" id="notes-list">
+                        <!-- Notes will be displayed here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Health Tips Content -->
+        <div id="health-tips" class="content-box">
+            <h2 class="content-title">Daily Health Tips</h2>
+            <ul class="tips-list">
+                <!-- 💧 Hydration & Nutrition -->
+                <li>Drink at least 8 glasses of water daily to stay hydrated</li>
+                <li>Eat a balanced diet rich in fruits, vegetables, and whole grains</li>
+                <li>Include protein sources like eggs, beans, or fish in your meals</li>
+                <li>Avoid skipping breakfast—it fuels your energy for the day</li>
+                <li>Limit processed foods and reduce sugar intake</li>
+                <li>Eat slowly and chew food well for better digestion</li>
+                <li>Prefer home-cooked meals over fast food</li>
+                <li>Use less salt to maintain healthy blood pressure</li>
+                <li>Incorporate healthy fats from nuts, seeds, and olive oil</li>
+                <li>Eat colorful vegetables to get a variety of nutrients</li>
+                <li>Drink herbal teas instead of sugary drinks</li>
+                <li>Eat seasonal fruits for maximum freshness and vitamins</li>
+                <li>Control your portion sizes to avoid overeating</li>
+                <li>Keep a reusable water bottle with you to encourage hydration</li>
+                <li>Include probiotic foods like yogurt for gut health</li>
+
+                <!-- 😴 Sleep & Rest -->
+                <li>Get 7-9 hours of quality sleep each night for optimal health</li>
+                <li>Go to bed and wake up at the same time daily</li>
+                <li>Avoid using your phone 30 minutes before bedtime</li>
+                <li>Keep your sleeping area dark, cool, and comfortable</li>
+                <li>Limit caffeine or heavy meals close to bedtime</li>
+                <li>Take short naps only when needed—don't oversleep during the day</li>
+                <li>Do light stretching before sleeping to relax muscles</li>
+
+                <!-- 🧘 Mental Health & Stress -->
+                <li>Practice stress-reduction techniques like meditation or deep breathing</li>
+                <li>Spend time in nature to refresh your mind</li>
+                <li>Maintain a gratitude journal to focus on positivity</li>
+                <li>Listen to calm or uplifting music to relax</li>
+                <li>Talk to a friend or family member when you feel stressed</li>
+                <li>Take breaks during work to avoid burnout</li>
+                <li>Smile often—it's good for your mind and heart</li>
+                <li>Disconnect from social media occasionally to recharge</li>
+                <li>Laugh more—it's a natural mood booster</li>
+
+                <!-- 🏃 Physical Activity & Fitness -->
+                <li>Include at least 30 minutes of physical activity in your daily routine</li>
+                <li>Take the stairs instead of the elevator</li>
+                <li>Do light stretching or yoga in the morning</li>
+                <li>Warm up before workouts and cool down afterward</li>
+                <li>Walk after meals to help digestion</li>
+                <li>Stay consistent with your exercise routine</li>
+                <li>Avoid sitting for too long—stand or walk every hour</li>
+                <li>Practice good posture to prevent back and neck pain</li>
+                <li>Engage in fun activities like dancing, cycling, or swimming</li>
+
+                <!-- 🧼 Hygiene & Cleanliness -->
+                <li>Wash your hands regularly to prevent the spread of germs</li>
+                <li>Brush your teeth twice a day and floss daily</li>
+                <li>Take a bath or shower every day to stay fresh</li>
+                <li>Trim your nails and keep them clean</li>
+                <li>Change your clothes and undergarments daily</li>
+                <li>Keep your hair clean to maintain scalp health</li>
+                <li>Sanitize your phone and frequently touched items</li>
+                <li>Cover your mouth and nose while sneezing or coughing</li>
+                <li>Keep your surroundings neat and dust-free</li>
+
+                <!-- ❤ General Wellness -->
+                <li>Get regular health check-ups and screenings</li>
+                <li>Stay up to date with vaccinations</li>
+                <li>Take regular breaks from screens to protect your eyesight</li>
+                <li>Avoid smoking and limit alcohol consumption</li>
+                <li>Wear sunscreen when stepping out in the sun</li>
+                <li>Eat iron-rich foods like spinach and lentils to prevent anemia</li>
+                <li>Stay positive and focus on self-growth</li>
+                <li>Learn basic first aid and emergency contacts</li>
+                <li>Keep your body weight in a healthy range</li>
+                <li>Listen to your body—rest when you feel tired</li>
+                <li>Keep your environment clean and ventilated</li>
+
+                <!-- 🌞 Lifestyle & Daily Habits -->
+                <li>Start your day with a glass of warm water</li>
+                <li>Take small breaks between work or study sessions</li>
+                <li>Spend time with family and loved ones daily</li>
+                <li>Set realistic daily goals to stay productive</li>
+                <li>Spend at least 15 minutes in natural sunlight each day</li>
+                <li>Practice kindness and help others—it improves emotional health</li>
+                <li>Limit junk food and fried snacks</li>
+                <li>Try to cook meals using fresh, local ingredients</li>
+                <li>Maintain a balanced routine for work, rest, and fun</li>
+            </ul>
+        </div>
+
+        <!-- Doctors Content -->
+        <div id="doctors" class="content-box">
+            <h2 class="content-title">Find Doctors</h2>
+            
+            <div class="doctor-card">
+                <h3 class="doctor-name">Dr. Rajanna K</h3>
+                <p class="doctor-specialty"><strong>Specialization:</strong> Urology</p>
+                <p><strong>Hospital:</strong> Karna Hospital</p>
+                <p><strong>Experience:</strong> 20+ years</p>
+                <p class="doctor-contact"><strong>Contact:</strong> 08172-467060 / 467063</p>
+            </div>
+
+            <div class="doctor-card">
+                <h3 class="doctor-name">Dr. Muthuraj S</h3>
+                <p class="doctor-specialty"><strong>Specialization:</strong> Internal Medicine</p>
+                <p><strong>Hospital:</strong> Karna Hospital</p>
+                <p><strong>Experience:</strong> 16+ years</p>
+                <p class="doctor-contact"><strong>Contact:</strong> 08172-467060 / 467063</p>
+            </div>
+
+            <div class="doctor-card">
+                <h3 class="doctor-name">Dr. Nagesh Kumar R</h3>
+                <p class="doctor-specialty"><strong>Specialization:</strong> Orthopedics</p>
+                <p><strong>Hospital:</strong> Janapriya Hospital</p>
+                <p><strong>Experience:</strong> 14+ years</p>
+                <p class="doctor-contact"><strong>Contact:</strong> 08172-250330</p>
+            </div>
+
+            <div class="doctor-card">
+                <h3 class="doctor-name">Dr. Shivaprasad K</h3>
+                <p class="doctor-specialty"><strong>Specialization:</strong> Dermatology (Skin)</p>
+                <p><strong>Hospital:</strong> Shivaprasad Skin & Hair Clinic, Hassan</p>
+                <p><strong>Experience:</strong> 10+ years</p>
+                <p class="doctor-contact"><strong>Contact:</strong> 08172-240580</p>
+            </div>
+
+            <div class="doctor-card">
+                <h3 class="doctor-name">Dr. Shobha M</h3>
+                <p class="doctor-specialty"><strong>Specialization:</strong> Obstetrics & Gynecology</p>
+                <p><strong>Hospital:</strong> Shobha Clinic & Maternity Home</p>
+                <p><strong>Experience:</strong> 18+ years</p>
+                <p class="doctor-contact"><strong>Contact:</strong> 08172-242033</p>
+            </div>
+
+            <div class="doctor-card">
+                <h3 class="doctor-name">Dr. Kiran Kumar B</h3>
+                <p class="doctor-specialty"><strong>Specialization:</strong> ENT (Ear, Nose, Throat)</p>
+                <p><strong>Hospital:</strong> Mangala Hospital & Research Center</p>
+                <p><strong>Experience:</strong> 11+ years</p>
+                <p class="doctor-contact"><strong>Contact:</strong> 08172-245588</p>
+            </div>
+
+            <div class="doctor-card">
+                <h3 class="doctor-name">Dr. Manjunath G</h3>
+                <p class="doctor-specialty"><strong>Specialization:</strong> Neurology</p>
+                <p><strong>Hospital:</strong> Hassan Neuro Centre</p>
+                <p><strong>Experience:</strong> 15+ years</p>
+                <p class="doctor-contact"><strong>Contact:</strong> 08172-265577</p>
+            </div>
+
+            <div class="doctor-card">
+                <h3 class="doctor-name">Dr. Prakash R</h3>
+                <p class="doctor-specialty"><strong>Specialization:</strong> General Surgery</p>
+                <p><strong>Hospital:</strong> HIMS, Hassan</p>
+                <p><strong>Experience:</strong> 13+ years</p>
+                <p class="doctor-contact"><strong>Contact:</strong> 08172-231699</p>
+            </div>
+
+            <div class="doctor-card">
+                <h3 class="doctor-name">Dr. Madakari Nayaka K P</h3>
+                <p class="doctor-specialty"><strong>Specialization:</strong> Cardiology (Heart Attack Care)</p>
+                <p><strong>Hospital:</strong> SPARSH Hospital, Hassan</p>
+                <p><strong>Experience:</strong> 15+ years</p>
+                <p class="doctor-contact"><strong>Contact:</strong> 080-6122-2000</p>
+            </div>
+
+            <div class="doctor-card">
+                <h3 class="doctor-name">Dr. Naveen H</h3>
+                <p class="doctor-specialty"><strong>Specialization:</strong> Clinical Cardiology</p>
+                <p><strong>Hospital:</strong> Hassan Heart Care Centre</p>
+                <p><strong>Experience:</strong> 12+ years</p>
+                <p class="doctor-contact"><strong>Contact:</strong> 08172-245577</p>
+            </div>
+
+            <div class="doctor-card">
+                <h3 class="doctor-name">Dr. Ramesh K</h3>
+                <p class="doctor-specialty"><strong>Specialization:</strong> Cardiology & Emergency Cardiac Care</p>
+                <p><strong>Hospital:</strong> Mangala Hospital & Research Center</p>
+                <p><strong>Experience:</strong> 18+ years</p>
+                <p class="doctor-contact"><strong>Contact:</strong> 08172-245588</p>
+            </div>
+
+            <div class="doctor-card">
+                <h3 class="doctor-name">Dr. Pradeep S</h3>
+                <p class="doctor-specialty"><strong>Specialization:</strong> Oncology</p>
+                <p><strong>Hospital:</strong> HIMS</p>
+                <p><strong>Experience:</strong> 15+ years</p>
+                <p class="doctor-contact"><strong>Contact:</strong> 08172-231699</p>
+            </div>
+
+            <div class="doctor-card">
+                <h3 class="doctor-name">Dr. Kavitha R</h3>
+                <p class="doctor-specialty"><strong>Specialization:</strong> Oncology</p>
+                <p><strong>Hospital:</strong> Mangala Hospital</p>
+                <p><strong>Experience:</strong> 12+ years</p>
+                <p class="doctor-contact"><strong>Contact:</strong> 08172-245588</p>
+            </div>
+
+            <div class="doctor-card">
+                <h3 class="doctor-name">Dr. Manjunath P</h3>
+                <p class="doctor-specialty"><strong>Specialization:</strong> Surgical Oncology</p>
+                <p><strong>Hospital:</strong> Karna Hospital</p>
+                <p><strong>Experience:</strong> 14+ years</p>
+                <p class="doctor-contact"><strong>Contact:</strong> 08172-467060</p>
+            </div>
+        </div>
+
+        <!-- Medication Content -->
+        <div id="medication" class="content-box">
+            <h2 class="content-title">Medication Information</h2>
+            
+            <div class="medication-item">
+                <h3 class="medication-name">Paracetamol (Acetaminophen)</h3>
+                <p><b>Usage:</b> Reduces fever and relieves mild to moderate pain (like headache, body ache).</p>
+                <p><b>Dosage:</b> Adults: 500–1000 mg every 4–6 hours (maximum 4000 mg/day).</p>
+                <p><b>Precautions:</b> Avoid overdose; can cause liver damage. Don't combine with alcohol.</p>
+            </div>
+
+            <div class="medication-item">
+                <h3 class="medication-name">Ibuprofen</h3>
+                <p><b>Usage:</b> Reduces inflammation, fever, and pain (e.g., toothache, cramps, joint pain).</p>
+                <p><b>Dosage:</b> Adults: 200–400 mg every 6 hours as needed.</p>
+                <p><b>Precautions:</b> Take with food to prevent stomach irritation; avoid if you have ulcers or kidney disease.</p>
+            </div>
+
+            <div class="medication-item">
+                <h3 class="medication-name">Vitamin C</h3>
+                <p><b>Usage:</b> Boosts immunity, supports skin health, helps prevent colds.</p>
+                <p><b>Dosage:</b> 500–1000 mg once daily.</p>
+                <p><b>Precautions:</b> Excess doses may cause stomach upset or diarrhea.</p>
+            </div>
+
+            <div class="medication-item">
+                <h3 class="medication-name">Multivitamin Tablets</h3>
+                <p><b>Usage:</b> Provides essential vitamins and minerals for overall health.</p>
+                <p><b>Dosage:</b> 1 tablet daily after a meal.</p>
+                <p><b>Precautions:</b> Avoid taking multiple vitamin supplements together to prevent overdose.</p>
+            </div>
+
+            <div class="medication-item">
+                <h3 class="medication-name">Antacid (e.g., Gelusil, Digene)</h3>
+                <p><b>Usage:</b> Relieves acidity, indigestion, and heartburn.</p>
+                <p><b>Dosage:</b> 1–2 tablets after meals or when needed.</p>
+                <p><b>Precautions:</b> Don't overuse; prolonged use can affect digestion.</p>
+            </div>
+
+            <div class="medication-item">
+                <h3 class="medication-name">Cetirizine</h3>
+                <p><b>Usage:</b> Used for allergies, runny nose, and sneezing.</p>
+                <p><b>Dosage:</b> Adults: 10 mg once daily.</p>
+                <p><b>Precautions:</b> May cause drowsiness; avoid driving or heavy work after taking.</p>
+            </div>
+
+            <div class="medication-item">
+                <h3 class="medication-name">ORS (Oral Rehydration Salts)</h3>
+                <p><b>Usage:</b> Restores electrolytes lost during dehydration, diarrhea, or heat exposure.</p>
+                <p><b>Dosage:</b> Dissolve one sachet in 1 liter of clean water; drink as needed.</p>
+                <p><b>Precautions:</b> Use clean water; discard any leftover solution after 24 hours.</p>
+            </div>
+
+            <div class="medication-item">
+                <h3 class="medication-name">Calcium Supplements</h3>
+                <p><b>Usage:</b> Supports bone strength and nerve function.</p>
+                <p><b>Dosage:</b> 500–1000 mg daily after food.</p>
+                <p><b>Precautions:</b> Avoid taking with high doses of iron or zinc at the same time.</p>
+            </div>
+
+            <div class="medication-item">
+                <h3 class="medication-name">Iron Tablets</h3>
+                <p><b>Usage:</b> Treats and prevents iron deficiency anemia.</p>
+                <p><b>Dosage:</b> 1 tablet daily (usually 60–100 mg elemental iron).</p>
+                <p><b>Precautions:</b> Take after meals; may cause constipation or dark stools.</p>
+            </div>
+
+            <div class="medication-item">
+                <h3 class="medication-name">Antihistamine Ointment (e.g., Calamine Lotion)</h3>
+                <p><b>Usage:</b> Soothes skin irritation, rashes, and insect bites.</p>
+                <p><b>Dosage:</b> Apply thinly to the affected area 2–3 times daily.</p>
+                <p><b>Precautions:</b> Avoid applying on open wounds.</p>
+            </div>
+
+            <div class="medication-item">
+                <h3 class="medication-name">Disprin / Aspirin</h3>
+                <p><b>Usage:</b> Relieves pain, reduces fever, and helps during heart attack emergencies.</p>
+                <p><b>Dosage:</b> For pain: 325–650 mg every 4 hours as needed.</p>
+                <p><b>Precautions:</b> Avoid if allergic or if you have ulcers or bleeding issues; use only under medical supervision for heart emergencies.</p>
+            </div>
+
+            <div class="medication-item">
+                <h3 class="medication-name">Glucon-D or Glucose Powder</h3>
+                <p><b>Usage:</b> Restores instant energy during heat, dehydration, or weakness.</p>
+                <p><b>Dosage:</b> Mix 2 tablespoons in a glass of water; drink when needed.</p>
+                <p><b>Precautions:</b> Not for diabetic patients without medical advice.</p>
+            </div>
+
+            <div class="medication-item">
+                <h3 class="medication-name">Epinephrine Auto-Injector (EpiPen)</h3>
+                <p><b>Usage:</b> Emergency treatment for severe allergic reactions (anaphylaxis).</p>
+                <p><b>Dosage:</b> Inject 0.3 mg into the outer thigh (follow medical training).</p>
+                <p><b>Precautions:</b> Always seek immediate medical help after use.</p>
+            </div>
+
+            <div class="medication-item">
+                <h3 class="medication-name">Glycerin Suppository</h3>
+                <p><b>Usage:</b> Used to relieve constipation quickly.</p>
+                <p><b>Dosage:</b> One suppository inserted rectally as directed.</p>
+                <p><b>Precautions:</b> For occasional use only; don't use daily.</p>
+            </div>
+
+            <div class="medication-item">
+                <h3 class="medication-name">Salbutamol Inhaler (Asthalin)</h3>
+                <p><b>Usage:</b> Relieves breathing difficulty and wheezing in asthma.</p>
+                <p><b>Dosage:</b> 1–2 puffs when needed (as prescribed).</p>
+                <p><b>Precautions:</b> Don't overuse; may cause rapid heartbeat.</p>
+            </div>
+
+            <div class="medication-item">
+                <h3 class="medication-name">Nitroglycerin Tablets</h3>
+                <p><b>Usage:</b> Used during chest pain (angina) to improve blood flow.</p>
+                <p><b>Dosage:</b> One tablet under the tongue during chest pain.</p>
+                <p><b>Precautions:</b> Sit down before taking; may cause dizziness or low blood pressure.</p>
+            </div>
+
+            <div class="medication-item">
+                <h3 class="medication-name">Activated Charcoal</h3>
+                <p><b>Usage:</b> Used in emergency cases of certain poisonings (under supervision).</p>
+                <p><b>Dosage:</b> As advised by medical professionals.</p>
+                <p><b>Precautions:</b> Should only be used under doctor's guidance.</p>
+            </div>
+
+            <div class="medication-item">
+                <h3 class="medication-name">Hydrocortisone Cream</h3>
+                <p><b>Usage:</b> Relieves itching, inflammation, and allergic skin reactions.</p>
+                <p><b>Dosage:</b> Apply a small amount to affected area 2–3 times daily.</p>
+                <p><b>Precautions:</b> Avoid using on open wounds or near eyes.</p>
+            </div>
+
+            <div class="medication-item">
+                <h3 class="medication-name">Antiseptic Liquid (e.g., Dettol, Savlon)</h3>
+                <p><b>Usage:</b> Disinfects wounds and prevents infections.</p>
+                <p><b>Dosage:</b> Dilute with water and apply to cuts or wounds.</p>
+                <p><b>Precautions:</b> For external use only; avoid direct contact with eyes.</p>
+            </div>
+
+            <div class="medication-item">
+                <h3 class="medication-name">Povidone-Iodine Ointment</h3>
+                <p><b>Usage:</b> Used to clean and disinfect minor wounds or burns.</p>
+                <p><b>Dosage:</b> Apply a thin layer to the wound after cleaning.</p>
+                <p><b>Precautions:</b> Avoid using on large open wounds without medical advice.</p>
+            </div>
+        </div>
+
+        <!-- Emergency Content -->
+        <div id="emergency" class="content-box">
+            <h2 class="content-title">Emergency Situations Guide</h2>
+            
+            <div class="emergency-item">
+                <h3 class="emergency-title">Heart Attack</h3>
+                <p><strong>Symptoms:</strong> Chest pain or discomfort, pain in arms, back, neck or jaw, shortness of breath, cold sweat, nausea, lightheadedness.</p>
+                <p><strong>Immediate Actions:</strong></p>
+                <ul>
+                    <li>Call emergency services immediately (911 or local emergency number)</li>
+                    <li>Chew and swallow an aspirin (if not allergic)</li>
+                    <li>Keep the person calm and seated</li>
+                    <li>Loosen tight clothing</li>
+                    <li>Be prepared to perform CPR if the person becomes unresponsive</li>
+                </ul>
+            </div>
+            
+            <div class="emergency-item">
+                <h3 class="emergency-title">Severe Bleeding</h3>
+                <p><strong>Symptoms:</strong> Heavy blood flow from a wound, blood soaking through bandages quickly, signs of shock (pale, cold, clammy skin).</p>
+                <p><strong>Immediate Actions:</strong></p>
+                <ul>
+                    <li>Call emergency services</li>
+                    <li>Apply direct pressure to the wound with a clean cloth</li>
+                    <li>Elevate the injured area above heart level if possible</li>
+                    <li>Do not remove embedded objects - stabilize them with bulky dressings</li>
+                    <li>Monitor for signs of shock</li>
+                </ul>
+            </div>
+            
+            <div class="emergency-item">
+                <h3 class="emergency-title">Stroke</h3>
+                <p><strong>Symptoms (Remember FAST):</strong></p>
+                <ul>
+                    <li><strong>F</strong>ace drooping</li>
+                    <li><strong>A</strong>rm weakness</li>
+                    <li><strong>S</strong>peech difficulty</li>
+                    <li><strong>T</strong>ime to call emergency services</li>
+                </ul>
+                <p><strong>Immediate Actions:</strong></p>
+                <ul>
+                    <li>Call emergency services immediately</li>
+                    <li>Note the time when symptoms first appeared</li>
+                    <li>Keep the person calm and comfortable</li>
+                    <li>Do not give them anything to eat or drink</li>
+                    <li>If they're unconscious, place them in the recovery position</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2025-2026 Healthcare Chatbot. All rights reserved.</p>
+        <p><em>Disclaimer: This chatbot provides general health information and is not a substitute for professional medical advice.</em></p>
+    </footer>
+
+    <script>
+        // Function to show content based on button click
+        function showContent(contentId) {
+            // Hide all content boxes
+            const contentBoxes = document.querySelectorAll('.content-box');
+            contentBoxes.forEach(box => {
+                box.classList.remove('active');
+            });
+            
+            // Show the selected content box
+            document.getElementById(contentId).classList.add('active');
+            
+            // If it's the health tracker, initialize it
+            if (contentId === 'track-health') {
+                initializeHealthTracker();
+            }
+            
+            // Scroll to the content section
+            document.querySelector('.content-section').scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // Health Tracker Functionality
+        let currentDate = new Date();
+        let selectedSticker = null;
+        let calendarEvents = JSON.parse(localStorage.getItem('healthCalendarEvents')) || {};
+        let notes = JSON.parse(localStorage.getItem('healthNotes')) || [];
+
+        function initializeHealthTracker() {
+            // Initialize calendar
+            renderCalendar();
+            
+            // Load notes
+            renderNotes();
+            
+            // Set default selected sticker
+            selectSticker(document.querySelector('.sticker'));
+        }
+
+        function showTrackerContent(contentType) {
+            // Update buttons
+            document.querySelectorAll('.tracker-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Show selected content
+            document.querySelectorAll('.tracker-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(contentType + '-content').classList.add('active');
+        }
+
+        function renderCalendar() {
+            const monthYear = document.getElementById('calendar-month-year');
+            const calendarGrid = document.getElementById('calendar-grid');
+            
+            // Set month and year title
+            const monthNames = ["January", "February", "March", "April", "May", "June",
+                "July", "August", "September", "October", "November", "December"];
+            monthYear.textContent = `${monthNames[currentDate.getMonth()]} ${currentDate.getFullYear()}`;
+            
+            // Clear calendar grid
+            calendarGrid.innerHTML = '';
+            
+            // Add day headers
+            const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+            dayNames.forEach(day => {
+                const dayElement = document.createElement('div');
+                dayElement.className = 'calendar-day-header';
+                dayElement.textContent = day;
+                calendarGrid.appendChild(dayElement);
+            });
+            
+            // Get first day of month and number of days
+            const firstDay = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1);
+            const lastDay = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 0);
+            const daysInMonth = lastDay.getDate();
+            
+            // Add empty cells for days before the first day of the month
+            for (let i = 0; i < firstDay.getDay(); i++) {
+                const emptyDay = document.createElement('div');
+                emptyDay.className = 'calendar-day empty';
+                calendarGrid.appendChild(emptyDay);
+            }
+            
+            // Add days of the month
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dayElement = document.createElement('div');
+                dayElement.className = 'calendar-day';
+                dayElement.innerHTML = `<div class="calendar-day-number">${day}</div>`;
+                
+                // Add events if they exist for this day
+                const dateKey = `${currentDate.getFullYear()}-${currentDate.getMonth() + 1}-${day}`;
+                if (calendarEvents[dateKey]) {
+                    const eventsContainer = document.createElement('div');
+                    eventsContainer.className = 'calendar-day-events';
+                    
+                    calendarEvents[dateKey].forEach(eventType => {
+                        const eventIndicator = document.createElement('div');
+                        eventIndicator.className = `event-indicator event-${eventType}`;
+                        eventsContainer.appendChild(eventIndicator);
+                    });
+                    
+                    dayElement.appendChild(eventsContainer);
+                }
+                
+                // Add click event to add/remove stickers
+                dayElement.addEventListener('click', () => {
+                    if (selectedSticker) {
+                        toggleEventOnDate(dateKey, selectedSticker.dataset.type);
+                        renderCalendar();
+                    }
+                });
+                
+                calendarGrid.appendChild(dayElement);
+            }
+        }
+
+        function changeMonth(direction) {
+            currentDate.setMonth(currentDate.getMonth() + direction);
+            renderCalendar();
+        }
+
+        function selectSticker(stickerElement) {
+            // Remove selected class from all stickers
+            document.querySelectorAll('.sticker').forEach(sticker => {
+                sticker.classList.remove('selected');
+            });
+            
+            // Add selected class to clicked sticker
+            stickerElement.classList.add('selected');
+            selectedSticker = stickerElement;
+        }
+
+        function toggleEventOnDate(dateKey, eventType) {
+            if (!calendarEvents[dateKey]) {
+                calendarEvents[dateKey] = [];
+            }
+            
+            const eventIndex = calendarEvents[dateKey].indexOf(eventType);
+            if (eventIndex > -1) {
+                // Remove event if it already exists
+                calendarEvents[dateKey].splice(eventIndex, 1);
+                if (calendarEvents[dateKey].length === 0) {
+                    delete calendarEvents[dateKey];
+                }
+            } else {
+                // Add event
+                calendarEvents[dateKey].push(eventType);
+            }
+            
+            // Save to localStorage
+            localStorage.setItem('healthCalendarEvents', JSON.stringify(calendarEvents));
+        }
+
+        function saveNote() {
+            const noteText = document.getElementById('note-text').value.trim();
+            if (noteText) {
+                const note = {
+                    id: Date.now(),
+                    content: noteText,
+                    date: new Date().toLocaleDateString('en-US', { 
+                        year: 'numeric', 
+                        month: 'long', 
+                        day: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    })
+                };
+                
+                notes.unshift(note);
+                localStorage.setItem('healthNotes', JSON.stringify(notes));
+                renderNotes();
+                clearNote();
+            }
+        }
+
+        function clearNote() {
+            document.getElementById('note-text').value = '';
+        }
+
+        function renderNotes() {
+            const notesList = document.getElementById('notes-list');
+            notesList.innerHTML = '';
+            
+            if (notes.length === 0) {
+                notesList.innerHTML = '<p style="text-align: center; color: #718096;">No notes yet. Start by writing your first health note!</p>';
+                return;
+            }
+            
+            notes.forEach(note => {
+                const noteElement = document.createElement('div');
+                noteElement.className = 'note-item';
+                noteElement.innerHTML = `
+                    <div class="note-date">${note.date}</div>
+                    <div class="note-content">${note.content}</div>
+                    <button class="note-delete" onclick="deleteNote(${note.id})">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                `;
+                notesList.appendChild(noteElement);
+            });
+        }
+
+        function deleteNote(noteId) {
+            notes = notes.filter(note => note.id !== noteId);
+            localStorage.setItem('healthNotes', JSON.stringify(notes));
+            renderNotes();
+        }
+
+        // Animation on scroll
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('.section');
+            
+            sections.forEach(section => {
+                const sectionTop = section.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if(sectionTop < windowHeight - 100) {
+                    section.style.opacity = '1';
+                    section.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        // Initialize sections with opacity 0 for animation
+        document.addEventListener('DOMContentLoaded', function() {
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(20px)';
+                section.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+            });
+        });
+    </script>
+</body>
+</html>
